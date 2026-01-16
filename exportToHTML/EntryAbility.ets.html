@@ -1,0 +1,64 @@
+<html>
+<head>
+<title>EntryAbility.ets</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #a9b7c6;}
+.s2 { color: #aa7dfc;}
+.s3 { color: #e2da90;}
+.s4 { color: #faa23d;}
+.s5 { color: #db7e9b;}
+.ln { color: #606366; font-weight: normal; font-style: normal; }
+</style>
+</head>
+<body bgcolor="#2b2b2b">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+EntryAbility.ets</font>
+</center></td></tr></table>
+<pre><a name="l1"><span class="ln">1    </span></a><span class="s0">// EntryAbility.ets</span>
+<a name="l2"><span class="ln">2    </span></a><span class="s1">import UIAbility from </span><span class="s2">'@ohos.app.ability.UIAbility'</span><span class="s3">;</span>
+<a name="l3"><span class="ln">3    </span></a><span class="s1">import window from </span><span class="s2">'@ohos.window'</span><span class="s3">;</span>
+<a name="l4"><span class="ln">4    </span></a><span class="s1">import Want from </span><span class="s2">'@ohos.app.ability.Want'</span><span class="s3">;</span>
+<a name="l5"><span class="ln">5    </span></a><span class="s1">import </span><span class="s4">{ </span><span class="s1">BusinessError </span><span class="s4">} </span><span class="s1">from </span><span class="s2">'@ohos.base'</span><span class="s3">;</span>
+<a name="l6"><span class="ln">6    </span></a><span class="s1">import </span><span class="s4">{ </span><span class="s1">UserManager </span><span class="s4">} </span><span class="s1">from </span><span class="s2">'../common/UserManager'</span><span class="s3">;</span>
+<a name="l7"><span class="ln">7    </span></a><span class="s1">import </span><span class="s4">{ </span><span class="s1">AbilityConstant </span><span class="s4">} </span><span class="s1">from </span><span class="s2">'@kit.AbilityKit'</span><span class="s3">;</span>
+<a name="l8"><span class="ln">8    </span></a>
+<a name="l9"><span class="ln">9    </span></a><span class="s1">export default class EntryAbility extends UIAbility </span><span class="s4">{</span>
+<a name="l10"><span class="ln">10   </span></a>  <span class="s1">onCreate</span><span class="s5">(</span><span class="s1">want</span><span class="s3">: </span><span class="s1">Want</span><span class="s3">, </span><span class="s1">launchParam</span><span class="s3">: </span><span class="s1">AbilityConstant</span><span class="s3">.</span><span class="s1">LaunchParam</span><span class="s5">)</span><span class="s3">: </span><span class="s1">void </span><span class="s4">{</span>
+<a name="l11"><span class="ln">11   </span></a>    <span class="s1">console</span><span class="s3">.</span><span class="s1">info</span><span class="s5">(</span><span class="s2">'EntryAbility onCreate'</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l12"><span class="ln">12   </span></a>
+<a name="l13"><span class="ln">13   </span></a>    <span class="s0">// 初始化UserManager并传递上下文</span>
+<a name="l14"><span class="ln">14   </span></a>    <span class="s1">const userManager</span><span class="s3">: </span><span class="s1">UserManager </span><span class="s3">= </span><span class="s1">UserManager</span><span class="s3">.</span><span class="s1">getInstance</span><span class="s5">()</span><span class="s3">;</span>
+<a name="l15"><span class="ln">15   </span></a>    <span class="s1">userManager</span><span class="s3">.</span><span class="s1">setContext</span><span class="s5">(</span><span class="s1">this</span><span class="s3">.</span><span class="s1">context</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l16"><span class="ln">16   </span></a>  <span class="s4">}</span>
+<a name="l17"><span class="ln">17   </span></a>
+<a name="l18"><span class="ln">18   </span></a>  <span class="s1">onWindowStageCreate</span><span class="s5">(</span><span class="s1">windowStage</span><span class="s3">: </span><span class="s1">window</span><span class="s3">.</span><span class="s1">WindowStage</span><span class="s5">)</span><span class="s3">: </span><span class="s1">void </span><span class="s4">{</span>
+<a name="l19"><span class="ln">19   </span></a>    <span class="s1">console</span><span class="s3">.</span><span class="s1">info</span><span class="s5">(</span><span class="s2">'EntryAbility onWindowStageCreate'</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l20"><span class="ln">20   </span></a>
+<a name="l21"><span class="ln">21   </span></a>    <span class="s0">// 加载页面内容</span>
+<a name="l22"><span class="ln">22   </span></a>    <span class="s1">windowStage</span><span class="s3">.</span><span class="s1">loadContent</span><span class="s5">(</span><span class="s2">'pages/Login'</span><span class="s3">, </span><span class="s5">(</span><span class="s1">err</span><span class="s3">: </span><span class="s1">BusinessError</span><span class="s5">) </span><span class="s3">=&gt; </span><span class="s4">{</span>
+<a name="l23"><span class="ln">23   </span></a>      <span class="s1">if </span><span class="s5">(</span><span class="s1">err</span><span class="s3">.</span><span class="s1">code</span><span class="s5">) </span><span class="s4">{</span>
+<a name="l24"><span class="ln">24   </span></a>        <span class="s1">console</span><span class="s3">.</span><span class="s1">error</span><span class="s5">(</span><span class="s2">'Failed to load the content. Cause: ' </span><span class="s3">+ </span><span class="s1">JSON</span><span class="s3">.</span><span class="s1">stringify</span><span class="s5">(</span><span class="s1">err</span><span class="s5">))</span><span class="s3">;</span>
+<a name="l25"><span class="ln">25   </span></a>        <span class="s1">return</span><span class="s3">;</span>
+<a name="l26"><span class="ln">26   </span></a>      <span class="s4">}</span>
+<a name="l27"><span class="ln">27   </span></a>      <span class="s1">console</span><span class="s3">.</span><span class="s1">info</span><span class="s5">(</span><span class="s2">'Succeeded in loading the content.'</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l28"><span class="ln">28   </span></a>    <span class="s4">}</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l29"><span class="ln">29   </span></a>  <span class="s4">}</span>
+<a name="l30"><span class="ln">30   </span></a>
+<a name="l31"><span class="ln">31   </span></a>  <span class="s1">onWindowStageDestroy</span><span class="s5">()</span><span class="s3">: </span><span class="s1">void </span><span class="s4">{</span>
+<a name="l32"><span class="ln">32   </span></a>    <span class="s1">console</span><span class="s3">.</span><span class="s1">info</span><span class="s5">(</span><span class="s2">'EntryAbility onWindowStageDestroy'</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l33"><span class="ln">33   </span></a>  <span class="s4">}</span>
+<a name="l34"><span class="ln">34   </span></a>
+<a name="l35"><span class="ln">35   </span></a>  <span class="s1">onForeground</span><span class="s5">()</span><span class="s3">: </span><span class="s1">void </span><span class="s4">{</span>
+<a name="l36"><span class="ln">36   </span></a>    <span class="s1">console</span><span class="s3">.</span><span class="s1">info</span><span class="s5">(</span><span class="s2">'EntryAbility onForeground'</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l37"><span class="ln">37   </span></a>  <span class="s4">}</span>
+<a name="l38"><span class="ln">38   </span></a>
+<a name="l39"><span class="ln">39   </span></a>  <span class="s1">onBackground</span><span class="s5">()</span><span class="s3">: </span><span class="s1">void </span><span class="s4">{</span>
+<a name="l40"><span class="ln">40   </span></a>    <span class="s1">console</span><span class="s3">.</span><span class="s1">info</span><span class="s5">(</span><span class="s2">'EntryAbility onBackground'</span><span class="s5">)</span><span class="s3">;</span>
+<a name="l41"><span class="ln">41   </span></a>  <span class="s4">}</span>
+<a name="l42"><span class="ln">42   </span></a><span class="s4">}</span></pre>
+</body>
+</html>

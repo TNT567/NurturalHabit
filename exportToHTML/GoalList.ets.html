@@ -1,0 +1,86 @@
+<html>
+<head>
+<title>GoalList.ets</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #a9b7c6;}
+.s2 { color: #bbb529;}
+.s3 { color: #faa23d;}
+.s4 { color: #db7e9b;}
+.s5 { color: #e2da90;}
+.s6 { color: #aa7dfc;}
+.s7 { color: #b3e54c;}
+.ln { color: #606366; font-weight: normal; font-style: normal; }
+</style>
+</head>
+<body bgcolor="#2b2b2b">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+GoalList.ets</font>
+</center></td></tr></table>
+<pre><a name="l1"><span class="ln">1    </span></a><span class="s0">// pages/GoalList.ets（简化版，只显示关键修改）</span>
+<a name="l2"><span class="ln">2    </span></a><span class="s0">// ... 其他导入 ...</span>
+<a name="l3"><span class="ln">3    </span></a>
+<a name="l4"><span class="ln">4    </span></a><span class="s2">@</span><span class="s1">Entry</span>
+<a name="l5"><span class="ln">5    </span></a><span class="s2">@</span><span class="s1">Component</span>
+<a name="l6"><span class="ln">6    </span></a><span class="s1">struct GoalList </span><span class="s3">{</span>
+<a name="l7"><span class="ln">7    </span></a>  <span class="s0">// ... 其他状态 ...</span>
+<a name="l8"><span class="ln">8    </span></a>
+<a name="l9"><span class="ln">9    </span></a>  <span class="s1">build</span><span class="s4">() </span><span class="s3">{</span>
+<a name="l10"><span class="ln">10   </span></a>    <span class="s1">Column</span><span class="s4">() </span><span class="s3">{</span>
+<a name="l11"><span class="ln">11   </span></a>      <span class="s0">// ... 其他部分 ...</span>
+<a name="l12"><span class="ln">12   </span></a>
+<a name="l13"><span class="ln">13   </span></a>      <span class="s0">// 修复 ForEach 调用</span>
+<a name="l14"><span class="ln">14   </span></a>      <span class="s1">Scroll</span><span class="s4">() </span><span class="s3">{</span>
+<a name="l15"><span class="ln">15   </span></a>        <span class="s1">Column</span><span class="s4">() </span><span class="s3">{</span>
+<a name="l16"><span class="ln">16   </span></a>          <span class="s0">// 修复：使用显式的循环而不是 ForEach</span>
+<a name="l17"><span class="ln">17   </span></a>          <span class="s1">ForEach</span><span class="s4">(</span><span class="s1">this</span><span class="s5">.</span><span class="s1">goals</span><span class="s5">, </span><span class="s4">(</span><span class="s1">goal</span><span class="s5">: </span><span class="s1">Goal</span><span class="s5">, </span><span class="s1">index</span><span class="s5">: </span><span class="s1">number</span><span class="s4">) </span><span class="s5">=&gt; </span><span class="s3">{</span>
+<a name="l18"><span class="ln">18   </span></a>            <span class="s1">GoalCard</span><span class="s4">(</span><span class="s3">{</span>
+<a name="l19"><span class="ln">19   </span></a>              <span class="s1">goal</span><span class="s5">: </span><span class="s1">goal</span><span class="s5">,</span>
+<a name="l20"><span class="ln">20   </span></a>              <span class="s1">onGoalClick</span><span class="s5">: </span><span class="s4">(</span><span class="s1">goalId</span><span class="s5">: </span><span class="s1">string</span><span class="s4">) </span><span class="s5">=&gt; </span><span class="s3">{</span>
+<a name="l21"><span class="ln">21   </span></a>                <span class="s1">this</span><span class="s5">.</span><span class="s1">navigateToGoalDetail</span><span class="s4">(</span><span class="s1">goalId</span><span class="s4">)</span><span class="s5">;</span>
+<a name="l22"><span class="ln">22   </span></a>              <span class="s3">}</span>
+<a name="l23"><span class="ln">23   </span></a>            <span class="s3">}</span><span class="s4">)</span>
+<a name="l24"><span class="ln">24   </span></a>          <span class="s3">}</span><span class="s5">, </span><span class="s4">(</span><span class="s1">goal</span><span class="s5">: </span><span class="s1">Goal</span><span class="s5">, </span><span class="s1">index</span><span class="s5">: </span><span class="s1">number</span><span class="s4">) </span><span class="s5">=&gt; </span><span class="s3">{</span>
+<a name="l25"><span class="ln">25   </span></a>            <span class="s1">return goal</span><span class="s5">.</span><span class="s1">id </span><span class="s5">+ </span><span class="s6">'_' </span><span class="s5">+ </span><span class="s1">index</span><span class="s5">.</span><span class="s1">toString</span><span class="s4">()</span><span class="s5">;</span>
+<a name="l26"><span class="ln">26   </span></a>          <span class="s3">}</span><span class="s4">)</span>
+<a name="l27"><span class="ln">27   </span></a>        <span class="s3">}</span>
+<a name="l28"><span class="ln">28   </span></a>        <span class="s5">.</span><span class="s1">padding</span><span class="s4">(</span><span class="s7">16</span><span class="s4">)</span>
+<a name="l29"><span class="ln">29   </span></a>      <span class="s3">}</span>
+<a name="l30"><span class="ln">30   </span></a>      <span class="s5">.</span><span class="s1">layoutWeight</span><span class="s4">(</span><span class="s7">1</span><span class="s4">)</span>
+<a name="l31"><span class="ln">31   </span></a>
+<a name="l32"><span class="ln">32   </span></a>      <span class="s0">// ... 其他部分 ...</span>
+<a name="l33"><span class="ln">33   </span></a>    <span class="s3">}</span>
+<a name="l34"><span class="ln">34   </span></a>    <span class="s5">.</span><span class="s1">width</span><span class="s4">(</span><span class="s6">'100%'</span><span class="s4">)</span>
+<a name="l35"><span class="ln">35   </span></a>    <span class="s5">.</span><span class="s1">height</span><span class="s4">(</span><span class="s6">'100%'</span><span class="s4">)</span>
+<a name="l36"><span class="ln">36   </span></a>    <span class="s5">.</span><span class="s1">backgroundColor</span><span class="s4">(</span><span class="s6">'#F7F8FA'</span><span class="s4">)</span>
+<a name="l37"><span class="ln">37   </span></a>  <span class="s3">}</span>
+<a name="l38"><span class="ln">38   </span></a>
+<a name="l39"><span class="ln">39   </span></a>  <span class="s0">// ... 其他方法 ...</span>
+<a name="l40"><span class="ln">40   </span></a><span class="s3">}</span>
+<a name="l41"><span class="ln">41   </span></a>
+<a name="l42"><span class="ln">42   </span></a><span class="s0">// GoalCard 组件也需要修复</span>
+<a name="l43"><span class="ln">43   </span></a><span class="s2">@</span><span class="s1">Component</span>
+<a name="l44"><span class="ln">44   </span></a><span class="s1">struct GoalCard </span><span class="s3">{</span>
+<a name="l45"><span class="ln">45   </span></a>  <span class="s2">@</span><span class="s1">Prop goal</span><span class="s5">: </span><span class="s1">Goal</span><span class="s5">;</span>
+<a name="l46"><span class="ln">46   </span></a>  <span class="s2">@</span><span class="s1">Link onGoalClick</span><span class="s5">: </span><span class="s4">(</span><span class="s1">goalId</span><span class="s5">: </span><span class="s1">string</span><span class="s4">) </span><span class="s5">=&gt; </span><span class="s1">void</span><span class="s5">;</span>
+<a name="l47"><span class="ln">47   </span></a>
+<a name="l48"><span class="ln">48   </span></a>  <span class="s1">build</span><span class="s4">() </span><span class="s3">{</span>
+<a name="l49"><span class="ln">49   </span></a>    <span class="s1">Column</span><span class="s4">() </span><span class="s3">{</span>
+<a name="l50"><span class="ln">50   </span></a>      <span class="s0">// ... 组件内容 ...</span>
+<a name="l51"><span class="ln">51   </span></a>    <span class="s3">}</span>
+<a name="l52"><span class="ln">52   </span></a>    <span class="s5">.</span><span class="s1">padding</span><span class="s4">(</span><span class="s7">16</span><span class="s4">)</span>
+<a name="l53"><span class="ln">53   </span></a>    <span class="s5">.</span><span class="s1">backgroundColor</span><span class="s4">(</span><span class="s6">'#FFFFFF'</span><span class="s4">)</span>
+<a name="l54"><span class="ln">54   </span></a>    <span class="s5">.</span><span class="s1">borderRadius</span><span class="s4">(</span><span class="s7">16</span><span class="s4">)</span>
+<a name="l55"><span class="ln">55   </span></a>    <span class="s5">.</span><span class="s1">margin</span><span class="s4">(</span><span class="s3">{ </span><span class="s1">bottom</span><span class="s5">: </span><span class="s7">12 </span><span class="s3">}</span><span class="s4">)</span>
+<a name="l56"><span class="ln">56   </span></a>    <span class="s5">.</span><span class="s1">onClick</span><span class="s4">(() </span><span class="s5">=&gt; </span><span class="s3">{</span>
+<a name="l57"><span class="ln">57   </span></a>      <span class="s1">if </span><span class="s4">(</span><span class="s1">this</span><span class="s5">.</span><span class="s1">onGoalClick</span><span class="s4">) </span><span class="s3">{</span>
+<a name="l58"><span class="ln">58   </span></a>        <span class="s1">this</span><span class="s5">.</span><span class="s1">onGoalClick</span><span class="s4">(</span><span class="s1">this</span><span class="s5">.</span><span class="s1">goal</span><span class="s5">.</span><span class="s1">id</span><span class="s4">)</span><span class="s5">;</span>
+<a name="l59"><span class="ln">59   </span></a>      <span class="s3">}</span>
+<a name="l60"><span class="ln">60   </span></a>    <span class="s3">}</span><span class="s4">)</span>
+<a name="l61"><span class="ln">61   </span></a>  <span class="s3">}</span>
+<a name="l62"><span class="ln">62   </span></a><span class="s3">}</span></pre>
+</body>
+</html>

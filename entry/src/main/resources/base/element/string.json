@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "目标管理应用"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "目标管理主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "demo"
+    },
+    {
+      "name": "permission_read_media_reason",
+      "value": "需要读取图片和视频文件"
+    },
+    {
+      "name": "permission_write_media_reason",
+      "value": "需要保存图片和视频文件"
+    },
+    {
+      "name": "permission_internet_reason",
+      "value": "访问网络数据"
+    },
+    {
+      "name": "permission_network_state_reason",
+      "value": "检查网络连接状态"
+    }
+  ]
+}

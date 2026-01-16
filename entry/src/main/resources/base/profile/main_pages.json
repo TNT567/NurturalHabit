@@ -1,0 +1,9 @@
+{
+  "src": [
+    "pages/Login",
+    "pages/Index",
+    "pages/GoalDetail",
+    "pages/Profile",
+    "pages/UserProfile"
+  ]
+}
